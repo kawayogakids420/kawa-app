@@ -12,9 +12,9 @@
   touch-action: manipulation;
 }
 
-.header { padding: 4px 2px; }
+.header { padding: 4px 2px; display: flex; flex-direction: column; gap: 10px; }
 .title { font-size: 26px; font-weight: 600; }
-.sub { font-size: 13px; color: #7a6d5c; margin-top: 2px; }
+.sub { font-size: 13px; color: #7a6d5c; line-height: 1.4; }
 
 .panel {
   background: #fff;
@@ -43,6 +43,7 @@
 
 .modoRow { display: flex; gap: 8px; margin-top: 12px; }
 .segment { display: flex; background: #f4efe8; border-radius: 10px; padding: 3px; flex: 1; }
+.header .segment { flex: none; }
 .segBtn {
   flex: 1; border: none; background: transparent;
   padding: 7px 10px; border-radius: 8px;
@@ -54,8 +55,16 @@
 .hint { font-size: 12px; color: #7a6d5c; margin-top: 10px; line-height: 1.4; }
 
 .gridWrap { background: #fff; border-radius: 16px; padding: 10px 8px; border: 1px solid rgba(0, 0, 0, 0.05); }
-.grid { display: grid; gap: 3px; user-select: none; -webkit-user-select: none; touch-action: none; }
-.dayHead { text-align: center; font-size: 11px; font-weight: 700; color: #7a6d5c; padding-bottom: 2px; }
+.grid { display: flex; flex-direction: column; gap: 3px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.fila { display: grid; grid-template-columns: 2.2rem repeat(7, 1fr); gap: 3px; }
+.dayHead {
+  text-align: center; font-size: 11px; font-weight: 700; color: #7a6d5c;
+  padding: 3px 0; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; line-height: 1.2;
+}
+.dayNum { font-size: 10px; font-weight: 600; color: #a89a86; }
+.dayHoy { background: #2d2416; color: #faf7f2; }
+.dayHoy .dayNum { color: #e3dacd; }
 .hourHead { font-size: 10px; color: #a89a86; text-align: right; padding-right: 4px; align-self: center; }
 
 .cell {
@@ -74,10 +83,21 @@
     var(--c);
 }
 .cellMargen { background: transparent; border: 1.5px dashed #b8ac9c; }
-.cellMargen .cellTxt { color: #8d806e; }
+.cellMargen /* Real: hora vacía con lo planeado en tenue */
+.cellPlan { background: transparent; border: 1.5px dashed var(--c); opacity: 0.55; }
+.cellPlan .cellTxt { color: var(--c); }
+/* Hora actual: anillo oscuro, sin animación */
+.cellAhora { outline: 2.5px solid #2d2416; outline-offset: 1px; }
+.cellTxt { color: #8d806e; }
+/* Real: hora vacía con lo planeado en tenue */
+.cellPlan { background: transparent; border: 1.5px dashed var(--c); opacity: 0.55; }
+.cellPlan .cellTxt { color: var(--c); }
+/* Hora actual: anillo oscuro, sin animación */
+.cellAhora { outline: 2.5px solid #2d2416; outline-offset: 1px; }
 .cellTxt { font-size: 9px; font-weight: 700; color: rgba(255, 255, 255, 0.92); pointer-events: none; }
 
-.h2 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.resSub { font-size: 12px; color: #7a6d5c; margin-bottom: 10px; }
 .resumen { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .resRow { display: grid; grid-template-columns: 92px 1fr 78px; align-items: center; gap: 8px; font-size: 13px; }
 .resName { font-weight: 600; color: #4a3f31; }
@@ -92,6 +112,49 @@
 .legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #7a6d5c; margin-top: 12px; }
 .legS, .legC { width: 14px; height: 10px; border-radius: 3px; background: #8c7bb0; display: inline-block; }
 .legC { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.5) 0 2px, transparent 2px 5px), #8c7bb0; margin-left: 8px; }
+
+.legPlan { width: 14px; height: 6px; border-radius: 3px; background: #8c7bb0; opacity: 0.35; display: inline-block; }
+.legPlan + .legS { margin-left: 8px; }
+
+.barDoble { display: flex; flex-direction: column; gap: 2px; }
+.barPlan { height: 4px; border-radius: 2px; background: var(--c); opacity: 0.35; min-width: 0; }
+.barReal { display: flex; height: 9px; background: #f4efe8; border-radius: 4px; overflow: hidden; }
+.barReal .barS, .barReal .barC { background-color: var(--c); }
+
+.nota { font-size: 12px; color: #7a6d5c; line-height: 1.45; margin-top: 10px; }
+
+/* Navegación de semanas */
+.semanaNav {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border-radius: 14px; padding: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.navBtn {
+  width: 40px; height: 40px; border-radius: 10px; border: none;
+  background: #f4efe8; font-size: 22px; color: #4a3f31; cursor: pointer;
+}
+.semanaTxt { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: 15px; }
+.semanaTxt span { font-size: 12px; color: #7a6d5c; }
+.hoyBtn { border: none; background: none; font-size: 12px; color: #3f6f8a; text-decoration: underline; cursor: pointer; }
+
+/* Barra sobre la grilla */
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 8px; flex-wrap: wrap; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #4a3f31; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: #4a4e6e; }
+.miniBtn {
+  border: 1px solid #e3dacd; background: #faf7f2; color: #4a3f31;
+  padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.gridHint { font-size: 12px; color: #7a6d5c; line-height: 1.4; padding: 0 2px 8px; }
+.copiarBtn {
+  height: 26px; border-radius: 6px; border: 1px solid #e3dacd;
+  background: #faf7f2; color: #4a3f31; font-size: 13px; cursor: pointer;
+}
+.nocheSep {
+  display: flex; align-items: center; gap: 8px; margin: 6px 0 3px;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #a89a86;
+}
+.nocheSep::before, .nocheSep::after { content: ''; flex: 1; height: 1px; background: #e3dacd; }
 
 .limpiar {
   margin-top: 14px; width: 100%;

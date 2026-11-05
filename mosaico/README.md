@@ -1,9 +1,12 @@
 # Mosaico
 
-Tu semana como un rectángulo de 112 cuadritos (7 días × 16 horas despierta,
-de 7:00 a 23:00). Cada cuadrito es una hora, pintada con el color de un rol y
+Tu semana como un rectángulo de 168 cuadritos (7 días × 24 horas, con la
+noche separada). Cada cuadrito es una hora, pintada con el color de un rol y
 en uno de dos modos: **sostener** (lo que el rol exige) o **crecer** (tiempo
 para desarrollarlo).
+
+Hay dos capas: la **semana ideal**, una plantilla, y la **semana real**, una
+por cada semana del calendario, que se compara con lo planeado.
 
 Diseñada para una adulta con TDAH y autismo: el tiempo se ve en lugar de
 imaginarse, hay espacio explícito para el margen y la recuperación, y la

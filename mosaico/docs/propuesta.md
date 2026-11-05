@@ -3,12 +3,16 @@
 Herramienta personal para organizar una vida con muchos roles, pensada para una
 adulta con TDAH y autismo. Es una app independiente de Kawa.
 
-![Prototipo](./prototipo.png)
+| Semana ideal | Semana real |
+|---|---|
+| ![Semana ideal](./semana-ideal.png) | ![Semana real](./semana-real.png) |
 
 ## 1. La idea central
 
-La semana es un rectángulo de **112 cuadritos**: 7 días × 16 horas despiertas
-(7:00–23:00). Cada cuadrito es **una hora** y se pinta con el color de un rol.
+La semana es un rectángulo de **168 cuadritos**: 7 días × 24 horas. Arriba van
+las 16 horas despierta (7:00–23:00) y abajo, separadas, las 8 de la noche, que
+se pueden ocultar. Cada cuadrito es **una hora** y se pinta con el color de un
+rol. El día empieza a las 7:00: «la noche del lunes» va en la columna del lunes.
 
 Cada hora tiene además un **modo**:
 
@@ -32,6 +36,7 @@ cuánto tiempo va a la logística y cuánto a la relación.
 | Yo | Intereses propios, cuerpo, soledad elegida |
 | Recuperación | Descomprimir después de lo social o lo sensorial |
 | Margen | Transiciones, traslados, imprevistos (borde punteado, sin relleno) |
+| Sueño | Dormir y prepararse para dormir |
 
 ## 2. En qué se apoya cada decisión de diseño
 
@@ -74,37 +79,59 @@ color: cada cuadrito lleva su sigla (VD, Ma, Yo…), lo que también sirve con
 daltonismo. No hay notificaciones, rachas ni gamificación que castigue un mal
 día.
 
-## 3. Qué ya funciona (MVP en este commit)
+## 3. Qué ya funciona
 
-- Grilla semanal de 7 × 16 cuadritos.
+**Semana ideal** (una plantilla):
+- Grilla de 7 × 24 cuadritos, con la noche separada y ocultable.
 - Pincel: eliges rol y modo y tocas o **arrastras** para pintar. Si tocas un
-  cuadrito igual al pincel, se borra.
-- Botón «Borrar» para borrar arrastrando.
-- Resumen de horas por rol, separando sostener y crecer, y conteo de horas sin asignar.
-- Se guarda en el teléfono (localStorage). No requiere cuenta.
+  cuadrito igual al pincel, se borra. También hay un botón «Borrar».
+- «Marcar sueño 23–7» rellena las noches vacías de un toque.
+- Resumen de horas por rol y promedio de horas de sueño por noche.
 
-## 4. Hoja de ruta propuesta
+**Semana real** (una por cada semana del calendario):
+- Navegación entre semanas. El día de hoy y la hora actual quedan marcados.
+- Lo planeado aparece en tenue en las horas vacías.
+- El botón ✓ bajo cada día copia lo planeado en las horas vacías de ese día.
+  Después solo corriges lo que fue distinto. Registrar un día que salió como
+  se planeó cuesta un toque.
+- «Planeado y ocurrido»: horas por rol, comparadas solo con los días que ya
+  tienen registro, y cuántas horas coincidieron con el plan.
+
+Todo se guarda en el teléfono (localStorage) y no requiere cuenta.
+
+**Por qué el registro funciona así.** El costo de registrar es la principal
+causa de abandono de las herramientas de automonitoreo. Copiar el plan y
+corregir solo las diferencias reduce ese costo al mínimo. Comparar lo planeado
+con lo ocurrido es además la forma más directa de calibrar la falacia de
+planificación: después de varias semanas, la semana ideal puede ajustarse a lo
+que cada rol toma de verdad. El texto evita el lenguaje de logro o fracaso
+(sin rojo y verde, sin porcentajes de cumplimiento), porque la meta es
+información, no evaluación.
+
+## 4. Hoja de ruta
 
 | Fase | Contenido |
 |---|---|
-| **1. Semana ideal** ✅ | La grilla actual: dibujar cómo *quieres* que sea la semana |
-| **2. Semana real** | Una segunda capa: marcar lo que realmente pasó y compararla con la ideal sin juicio («planeaste 3 h de Profesión y ocurrieron 1») |
+| **1. Semana ideal** ✅ | Dibujar cómo *quieres* que sea la semana |
+| **2. Semana real** ✅ | Registrar lo que pasó y compararlo con lo planeado, sin juicio |
+| **2b. Sueño** ✅ | La noche visible en la grilla y el rol Sueño |
 | **3. Energía** | Calificar cada rol según cuánto te carga o te recarga (escala de −2 a +2) y ver el balance energético de la semana |
 | **4. Detalle del rol** | Tocar un rol y escribir qué significa *sostener* y *crecer* en él, con actividades concretas e intenciones de implementación |
-| **5. Personalización** | Editar nombres y colores, agregar roles (pareja, amiga, voluntaria…), cambiar el horario despierta y elegir cuadritos de 30 min |
+| **5. Personalización** | Editar nombres y colores, agregar roles, cambiar el horario y elegir cuadritos de 30 min |
 | **6. Hoy** | Vista de un solo día con el cuadrito actual destacado y el siguiente anunciado, para anticipar la transición |
-| **7. Plantillas** | Guardar semanas tipo (semana con niños, semana de vacaciones, semana difícil) y aplicarlas con un toque |
+| **7. Plantillas** | Guardar semanas tipo (con niños, de vacaciones, difícil) y aplicarlas con un toque |
+| **8. Tendencias** | Varias semanas reales lado a lado, para ver qué diferencias se repiten |
 
 ## 5. Decisiones
 
 Tomadas:
-- Horario despierta de 7:00 a 23:00.
+- Horario despierta de 7:00 a 23:00, con la noche visible en la grilla.
+- Primero la semana real; después la energía.
 - Roles agregados: Pareja, Amiga, Terapeuta.
 - App independiente de Kawa (nombre de trabajo: **Mosaico**).
 
 Abiertas:
-1. ¿Las horas de sueño deberían verse?
-2. ¿Cuál fase sigue: semana real (2) o energía (3)?
+1. ¿Los datos deberían poder exportarse o respaldarse (por ejemplo, a un archivo)?
 
 ## Referencias
 
