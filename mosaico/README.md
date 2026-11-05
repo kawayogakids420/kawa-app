@@ -22,6 +22,21 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
+## Publicar en Vercel
+
+Con la variable de entorno `VERCEL_TOKEN` definida y acceso de red a
+`vercel.com` y `api.vercel.com`:
+
+```bash
+cd mosaico
+npm run deploy
+```
+
+La primera vez crea el proyecto «mosaico» en la cuenta de Vercel del token.
+Las siguientes publicaciones actualizan el mismo enlace.
+
+## Stack
+
 Next.js 16 + React 19 + Zustand. Los datos se guardan en el navegador
 (localStorage); no se necesita cuenta.
 
