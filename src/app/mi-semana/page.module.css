@@ -1,0 +1,105 @@
+/* Paleta apagada y sin animaciones bruscas: pensada para baja carga sensorial */
+.screen {
+  min-height: 100vh;
+  background: #faf7f2;
+  color: #2d2416;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  touch-action: manipulation;
+}
+
+.header { padding: 4px 2px; }
+.title { font-size: 26px; font-weight: 600; }
+.sub { font-size: 13px; color: #7a6d5c; margin-top: 2px; }
+
+.panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.roles { display: flex; flex-wrap: wrap; gap: 6px; }
+.rolChip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: #f4efe8;
+  font-size: 13px; font-weight: 600; color: #4a3f31;
+  cursor: pointer;
+}
+.rolChipOn { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, white); }
+.rolDot {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--c); color: #fff;
+  font-size: 10px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.modoRow { display: flex; gap: 8px; margin-top: 12px; }
+.segment { display: flex; background: #f4efe8; border-radius: 10px; padding: 3px; flex: 1; }
+.segBtn {
+  flex: 1; border: none; background: transparent;
+  padding: 7px 10px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; color: #7a6d5c; cursor: pointer;
+}
+.segOn { background: #fff; color: #2d2416; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.borrarBtn { flex: 0 0 auto; background: #f4efe8; }
+
+.hint { font-size: 12px; color: #7a6d5c; margin-top: 10px; line-height: 1.4; }
+
+.gridWrap { background: #fff; border-radius: 16px; padding: 10px 8px; border: 1px solid rgba(0, 0, 0, 0.05); }
+.grid { display: grid; gap: 3px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.dayHead { text-align: center; font-size: 11px; font-weight: 700; color: #7a6d5c; padding-bottom: 2px; }
+.hourHead { font-size: 10px; color: #a89a86; text-align: right; padding-right: 4px; align-self: center; }
+
+.cell {
+  aspect-ratio: 1.6 / 1;
+  border: 1px solid #ece5da;
+  border-radius: 5px;
+  background: #f7f3ed;
+  cursor: pointer;
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.cellOn { background: var(--c); border-color: var(--c); }
+.cellCrecer {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.45) 0 3px, transparent 3px 7px),
+    var(--c);
+}
+.cellMargen { background: transparent; border: 1.5px dashed #b8ac9c; }
+.cellMargen .cellTxt { color: #8d806e; }
+.cellTxt { font-size: 9px; font-weight: 700; color: rgba(255, 255, 255, 0.92); pointer-events: none; }
+
+.h2 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.resumen { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.resRow { display: grid; grid-template-columns: 92px 1fr 78px; align-items: center; gap: 8px; font-size: 13px; }
+.resName { font-weight: 600; color: #4a3f31; }
+.bar { display: flex; height: 10px; background: #f4efe8; border-radius: 5px; overflow: hidden; }
+.barS { background: var(--c); }
+.barC {
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.5) 0 2px, transparent 2px 5px), var(--c);
+}
+.resNum { text-align: right; font-variant-numeric: tabular-nums; color: #4a3f31; }
+.resNum small { color: #a89a86; font-size: 11px; }
+
+.legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #7a6d5c; margin-top: 12px; }
+.legS, .legC { width: 14px; height: 10px; border-radius: 3px; background: #8c7bb0; display: inline-block; }
+.legC { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.5) 0 2px, transparent 2px 5px), #8c7bb0; margin-left: 8px; }
+
+.limpiar {
+  margin-top: 14px; width: 100%;
+  border: 1px solid #e3dacd; background: transparent;
+  padding: 9px; border-radius: 10px;
+  font-size: 13px; color: #7a6d5c; cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen * { transition: none !important; animation: none !important; }
+}
