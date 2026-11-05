@@ -5,7 +5,7 @@ import {
 } from '@/lib/semanaStore'
 import styles from './page.module.css'
 
-export default function MiSemanaPage() {
+export default function MosaicoPage() {
   const { roles, celdas, horaInicio, horaFin, pintar, limpiar } = useSemanaStore()
   // true solo en el cliente: evita desajustes de hidratación con localStorage
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)

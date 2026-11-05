@@ -1,9 +1,9 @@
-# Propuesta: «Mi semana», un mapa de roles en cuadritos
+# Propuesta: Mosaico, tu semana en cuadritos
 
 Herramienta personal para organizar una vida con muchos roles, pensada para una
-adulta con TDAH y autismo. Vive dentro de la app Kawa, en la ruta `/mi-semana`.
+adulta con TDAH y autismo. Es una app independiente de Kawa.
 
-![Prototipo](./mi-semana-prototipo.png)
+![Prototipo](./prototipo.png)
 
 ## 1. La idea central
 
@@ -26,8 +26,9 @@ cuánto tiempo va a la logística y cuánto a la relación.
 |---|---|
 | Vida diaria | Comer, higiene, casa, compras, trámites (las AVD y AIVD de terapia ocupacional) |
 | Ocupación | Trabajo remunerado |
+| Terapeuta | El ejercicio clínico: sesiones, registros, preparar material |
 | Profesión | Formación, estudio, proyectos propios |
-| Mamá · Hermana · Hija | Los vínculos, cada uno con su color |
+| Mamá · Pareja · Hermana · Hija · Amiga | Los vínculos, cada uno con su color |
 | Yo | Intereses propios, cuerpo, soledad elegida |
 | Recuperación | Descomprimir después de lo social o lo sensorial |
 | Margen | Transiciones, traslados, imprevistos (borde punteado, sin relleno) |
@@ -94,12 +95,16 @@ día.
 | **6. Hoy** | Vista de un solo día con el cuadrito actual destacado y el siguiente anunciado, para anticipar la transición |
 | **7. Plantillas** | Guardar semanas tipo (semana con niños, semana de vacaciones, semana difícil) y aplicarlas con un toque |
 
-## 5. Decisiones abiertas
+## 5. Decisiones
 
-1. ¿El horario despierta es de 7:00 a 23:00? ¿Las horas de sueño deberían verse?
-2. ¿Quieres los roles que propuse o te faltan o sobran algunos (pareja, amiga, terapeuta)?
-3. ¿Cuál fase sigue: semana real (2) o energía (3)?
-4. ¿Esto queda dentro de Kawa o pasa a ser una app aparte?
+Tomadas:
+- Horario despierta de 7:00 a 23:00.
+- Roles agregados: Pareja, Amiga, Terapeuta.
+- App independiente de Kawa (nombre de trabajo: **Mosaico**).
+
+Abiertas:
+1. ¿Las horas de sueño deberían verse?
+2. ¿Cuál fase sigue: semana real (2) o energía (3)?
 
 ## Referencias
 
