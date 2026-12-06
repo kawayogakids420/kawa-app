@@ -26,7 +26,7 @@
 .roles { display: flex; flex-wrap: wrap; gap: 6px; }
 .rolChip {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px 5px 5px;
+  min-height: 38px; padding: 6px 12px 6px 6px;
   border-radius: 999px;
   border: 1.5px solid transparent;
   background: #f4efe8;
@@ -46,7 +46,7 @@
 .header .segment { flex: none; }
 .segBtn {
   flex: 1; border: none; background: transparent;
-  padding: 7px 10px; border-radius: 8px;
+  min-height: 38px; padding: 7px 10px; border-radius: 8px;
   font-size: 13px; font-weight: 600; color: #7a6d5c; cursor: pointer;
 }
 .segOn { background: #fff; color: #2d2416; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
@@ -54,27 +54,32 @@
 
 .hint { font-size: 12px; color: #7a6d5c; margin-top: 10px; line-height: 1.4; }
 
-.gridWrap { background: #fff; border-radius: 16px; padding: 10px 8px; border: 1px solid rgba(0, 0, 0, 0.05); }
-.grid { display: flex; flex-direction: column; gap: 3px; user-select: none; -webkit-user-select: none; touch-action: none; }
-.fila { display: grid; grid-template-columns: 2.2rem repeat(7, 1fr); gap: 3px; }
+.gridWrap { background: #fff; border-radius: 16px; padding: 10px 6px 10px 2px; border: 1px solid rgba(0, 0, 0, 0.05); }
+.grid { display: flex; flex-direction: column; gap: 3px; user-select: none; -webkit-user-select: none; }
+.fila { display: grid; grid-template-columns: 1.9rem repeat(7, minmax(0, 1fr)); gap: 3px; }
 .dayHead {
-  text-align: center; font-size: 11px; font-weight: 700; color: #7a6d5c;
+  text-align: center; font-size: 12px; font-weight: 700; color: #7a6d5c;
   padding: 3px 0; border-radius: 6px;
   display: flex; flex-direction: column; align-items: center; line-height: 1.2;
 }
-.dayNum { font-size: 10px; font-weight: 600; color: #a89a86; }
+.dayNum { font-size: 11px; font-weight: 600; color: #a89a86; }
 .dayHoy { background: #2d2416; color: #faf7f2; }
 .dayHoy .dayNum { color: #e3dacd; }
-.hourHead { font-size: 10px; color: #a89a86; text-align: right; padding-right: 4px; align-self: center; }
+/* Las horas aceptan el deslizamiento vertical: desde ahí se puede bajar por la página sin pintar */
+.hourHead { font-size: 12px; color: #8d806e; text-align: right; padding-right: 4px; align-self: center; font-variant-numeric: tabular-nums; touch-action: pan-y; }
 
 .cell {
-  aspect-ratio: 1.6 / 1;
+  /* Alto fijo en vez de proporción: en 375 px la celda medía 24 px de alto */
+  height: 32px;
+  min-width: 0;
   border: 1px solid #ece5da;
   border-radius: 5px;
   background: #f7f3ed;
   cursor: pointer;
   padding: 0;
   display: flex; align-items: center; justify-content: center;
+  /* Solo las celdas bloquean el desplazamiento, para poder pintar arrastrando */
+  touch-action: none;
 }
 .cellOn { background: var(--c); border-color: var(--c); }
 .cellCrecer {
@@ -82,19 +87,14 @@
     repeating-linear-gradient(135deg, rgba(255,255,255,0.45) 0 3px, transparent 3px 7px),
     var(--c);
 }
+.cellTxt { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.95); pointer-events: none; }
 .cellMargen { background: transparent; border: 1.5px dashed #b8ac9c; }
-.cellMargen /* Real: hora vacía con lo planeado en tenue */
-.cellPlan { background: transparent; border: 1.5px dashed var(--c); opacity: 0.55; }
-.cellPlan .cellTxt { color: var(--c); }
-/* Hora actual: anillo oscuro, sin animación */
-.cellAhora { outline: 2.5px solid #2d2416; outline-offset: 1px; }
-.cellTxt { color: #8d806e; }
+.cellMargen .cellTxt { color: #8d806e; }
 /* Real: hora vacía con lo planeado en tenue */
-.cellPlan { background: transparent; border: 1.5px dashed var(--c); opacity: 0.55; }
+.cellPlan { background: transparent; border: 1.5px dashed var(--c); opacity: 0.6; }
 .cellPlan .cellTxt { color: var(--c); }
 /* Hora actual: anillo oscuro, sin animación */
 .cellAhora { outline: 2.5px solid #2d2416; outline-offset: 1px; }
-.cellTxt { font-size: 9px; font-weight: 700; color: rgba(255, 255, 255, 0.92); pointer-events: none; }
 
 .h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
 .resSub { font-size: 12px; color: #7a6d5c; margin-bottom: 10px; }
@@ -130,24 +130,24 @@
   border: 1px solid rgba(0, 0, 0, 0.05);
 }
 .navBtn {
-  width: 40px; height: 40px; border-radius: 10px; border: none;
+  width: 44px; height: 44px; border-radius: 10px; border: none;
   background: #f4efe8; font-size: 22px; color: #4a3f31; cursor: pointer;
 }
 .semanaTxt { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: 15px; }
 .semanaTxt span { font-size: 12px; color: #7a6d5c; }
-.hoyBtn { border: none; background: none; font-size: 12px; color: #3f6f8a; text-decoration: underline; cursor: pointer; }
+.hoyBtn { border: none; background: none; min-height: 32px; padding: 0 8px; font-size: 13px; color: #3f6f8a; text-decoration: underline; cursor: pointer; }
 
 /* Barra sobre la grilla */
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 8px; flex-wrap: wrap; }
-.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #4a3f31; cursor: pointer; }
-.check input { width: 18px; height: 18px; accent-color: #4a4e6e; }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 13px; color: #4a3f31; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: #4a4e6e; }
 .miniBtn {
   border: 1px solid #e3dacd; background: #faf7f2; color: #4a3f31;
-  padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  min-height: 40px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .gridHint { font-size: 12px; color: #7a6d5c; line-height: 1.4; padding: 0 2px 8px; }
 .copiarBtn {
-  height: 26px; border-radius: 6px; border: 1px solid #e3dacd;
+  height: 36px; min-width: 0; border-radius: 6px; border: 1px solid #e3dacd;
   background: #faf7f2; color: #4a3f31; font-size: 13px; cursor: pointer;
 }
 .nocheSep {
@@ -157,7 +157,7 @@
 .nocheSep::before, .nocheSep::after { content: ''; flex: 1; height: 1px; background: #e3dacd; }
 
 .limpiar {
-  margin-top: 14px; width: 100%;
+  margin-top: 14px; width: 100%; min-height: 44px;
   border: 1px solid #e3dacd; background: transparent;
   padding: 9px; border-radius: 10px;
   font-size: 13px; color: #7a6d5c; cursor: pointer;
@@ -165,4 +165,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .screen * { transition: none !important; animation: none !important; }
+}
+
+/* Celulares angostos: se gana ancho para la grilla */
+@media (max-width: 400px) {
+  .screen { padding-left: 12px; padding-right: 12px; }
+  .fila, .grid { gap: 2px; }
 }
